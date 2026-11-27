@@ -1,16 +1,15 @@
-int MAX_DOTS = 30;
+String[] characters;
 
 //  this class is tha manager of the objects of class Dot
 class DotManager {
 
-  //this makes an array of 30 dots
-  Dot[] dot = new Dot[MAX_DOTS]; 
+  // one moving character is stored for each character in the text
+  Dot[] dot;
   // number of dots that is created already
   int generated;
 
   DotManager() {
-    // for this example the constructor is indeed empty,
-    // as all DotManager are created dynamically...
+    dot = new Dot[characters.length];
   }
 
   void update() {
@@ -95,8 +94,8 @@ class DotManager {
   
   void  mousePressedEvent() {
      // a new dot is only created here!
-    if ( generated < MAX_CONFETTI) {
-      Dot newCandidate = new Dot();
+    if ( generated < characters.length) {
+      Dot newCandidate = new Dot(characters[generated]);
       // I do not want to create overlapping dots, does not look nice
       boolean addThisDot = true;
       for (int i = 0; i<generated; i++) {

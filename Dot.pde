@@ -6,9 +6,11 @@ class Dot {
   float radius;       // a dot has a radius;
   float xSpeed;           // the dot moves with some speed in x direction
   float ySpeed;           // the dot moves with some speed in y direction
+  String character;       // character displayed in place of the dot
   
   //constructor: gives values to the variables
-  Dot() { 
+  Dot(String character) {
+    this.character = character;
     //random pinkish colour
     pinkish = color(int(random(180,255)), int(random(0,150)), int(random(100,200)));  //pinkish
     
@@ -23,9 +25,10 @@ class Dot {
   }
     
   void render() {
-    //noStroke();
     fill(pinkish);
-    ellipse(xPos, yPos, 2*radius, 2*radius);
+    textAlign(CENTER, CENTER);
+    textSize(2 * radius);
+    text(character, xPos, yPos);
   }
   
   void update() {
