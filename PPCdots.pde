@@ -6,8 +6,9 @@
 DotManager dots; 
 
 void setup(){
-  size(500,500);
+  fullScreen();
   dots = new DotManager();
+  noStroke();
 }
 
 void draw(){

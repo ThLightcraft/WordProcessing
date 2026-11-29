@@ -1,4 +1,4 @@
-int MAX_DOTS = 30;
+int MAX_DOTS = 1000;
 
 //  this class is tha manager of the objects of class Dot
 class DotManager {
@@ -7,10 +7,13 @@ class DotManager {
   Dot[] dot = new Dot[MAX_DOTS]; 
   // number of dots that is created already
   int generated;
-
+  
+  String[] words;
+  
   DotManager() {
-    // for this example the constructor is indeed empty,
-    // as all DotManager are created dynamically...
+    String [] lines = loadStrings("text.txt"); //loads the text file and stores it in lines
+    String content = join(lines, " "); // joins all the lines together seperated by spaces
+    words = splitTokens(content, " "); // seperates that one big line in to words by splitting it at the spaces
   }
 
   void update() {
@@ -95,8 +98,8 @@ class DotManager {
   
   void  mousePressedEvent() {
      // a new dot is only created here!
-    if ( generated < MAX_CONFETTI) {
-      Dot newCandidate = new Dot();
+    if ( generated < MAX_DOTS) {
+      Dot newCandidate = new Dot(words[generated % words.length]);
       // I do not want to create overlapping dots, does not look nice
       boolean addThisDot = true;
       for (int i = 0; i<generated; i++) {
