@@ -1,0 +1,22 @@
+// the pink Dot example from module 1 for Algorithms topic 1
+// Angelika Mader - April 2020
+
+// Dots are created by mouse click
+
+LetterManager letters; 
+
+void setup(){
+  size(500,500);
+  characters = readCharacters();
+  letters = new LetterManager();
+}
+
+void draw(){
+  background(0);
+  letters.update();
+  letters.render(); 
+}
+
+void mousePressed(){        
+  letters.mousePressedEvent();
+}

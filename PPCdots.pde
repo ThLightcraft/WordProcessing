@@ -1,8 +1,7 @@
 // the pink Dot example from module 1 for Algorithms topic 1
 // Angelika Mader - April 2020
 
-// Dots are created by mouse click
-
+// words are created by mouse click
 LetterManager dots; 
 
 void setup(){
@@ -10,13 +9,20 @@ void setup(){
   characters = readCharacters();
   dots = new LetterManager();
 }
+WordManager words; 
+
+void setup(){
+  fullScreen();
+  words = new WordManager();
+  noStroke();
+}
 
 void draw(){
   background(0);
-  dots.update();
-  dots.render(); 
+  words.update();
+  words.render(); 
 }
 
 void mousePressed(){        
-  dots.mousePressedEvent();
+  words.mousePressedEvent();
 }
