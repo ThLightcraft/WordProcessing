@@ -1,14 +1,28 @@
 String[] characters;
 
 //  this class is tha manager of the objects of class Dot
-class DotManager {
+
+String[] readCharacters(){
+  String[] lines = loadStrings("I see now that the circumstances of.txt");
+  if (lines == null) {
+    println("Could not find the text file.");
+    return new String[0];
+  }
+
+  String content = join(lines, "");
+  content = content.replaceAll("\\s+", "");
+  content = content.replace("'", "");
+  String[] result = content.split("");
+  return result;
+}
+class LetterManager {
 
   // one moving character is stored for each character in the text
   Dot[] dot;
   // number of dots that is created already
   int generated;
 
-  DotManager() {
+  LetterManager() {
     dot = new Dot[characters.length];
   }
 
