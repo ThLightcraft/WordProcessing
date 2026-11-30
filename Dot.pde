@@ -1,16 +1,16 @@
-class Dot {
+class Word {
 
-  color pinkish;      // a dot has a colour
-  float xPos;         // a dot has an x-position
-  float yPos;         // a dot has an y-position
-  float radius;       // a dot has a radius;
-  float xSpeed;           // the dot moves with some speed in x direction
-  float ySpeed;           // the dot moves with some speed in y direction
+  color pinkish;      // a Word has a colour
+  float xPos;         // a Word has an x-position
+  float yPos;         // a Word has an y-position
+  float radius;       // a Word has a radius;
+  float xSpeed;           // the Word moves with some speed in x direction
+  float ySpeed;           // the Word moves with some speed in y direction
   String word; //word variable
 
   //constructor: gives values to the variables
-  Dot(String word) {
-    this.word = word; //assign the word variable to the passed word from the dot manager
+  Word(String word) {
+    this.word = word; //assign the word variable to the passed word from the Word manager
     //random pinkish colour
     pinkish = color(int(random(50, 180)), int(random(100, 255)), int(random(180, 255)));  //pinkish
 
@@ -28,18 +28,18 @@ class Dot {
     //noStroke();
     fill(pinkish);
     
-    // drawing the text instead of the dot
+    // drawing the text instead of the Word
     textSize(20);
     textAlign(CENTER, CENTER);
     text(word, xPos, yPos);
   }
 
   void update() {
-    //if the dot reaches the left wall or the right wall, it bounces
+    //if the Word reaches the left wall or the right wall, it bounces
     if ((xPos > width - radius - xSpeed) || (xPos < radius - xSpeed)) {
       xSpeed = -xSpeed;
     }
-    //if the dot reaches the top wall or the botton wall, it bounces
+    //if the Word reaches the top wall or the botton wall, it bounces
     if ((yPos > height - radius - ySpeed) || (yPos < radius - ySpeed)) {
       ySpeed = -ySpeed;
     }
